@@ -1,0 +1,35 @@
+# Ajustes de un juego (TOML)
+[video]
+fullscreen = true
+vsync = false
+width = 1920
+height = 1080
+gamma = 1.1
+quality = "high"
+
+[audio]
+master = 80
+music = 60
+effects = 90
+muted = false
+
+[controls]
+invert_y = false
+sensitivity = 2.5
+
+[controls.keys]
+up = "W"
+down = "S"
+left = "A"
+right = "D"
+fire = "Space"
+
+[[profiles]]
+name = "Jugador 1"
+level = 12
+hardcore = false
+
+[[profiles]]
+name = "Invitado"
+level = 1
+hardcore = true

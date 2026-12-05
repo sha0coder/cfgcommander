@@ -1,0 +1,51 @@
+# Demo configuration for cfgcommander
+title = "Demo server"   # shown in the banner
+debug = false
+release = 2024-05-27T07:32:00Z
+
+[server]
+host = "127.0.0.1"   # bind address
+port = 8080          # 1-65535
+workers = 4
+timeout = 2.5
+log_level = "info"   # debug | info | warning | error
+mode = "production"
+tags = ["web", "edge", "blue"]
+allowed_ports = [
+    80,    # http
+    443,   # https
+]
+
+[server.tls]
+enabled = true
+cert = "/etc/ssl/cert.pem"
+# minimum protocol version
+min_version = "1.2"
+
+[database]
+url = "postgres://localhost/demo"
+pool_size = 10
+echo = false
+
+[database.replica]
+url = "postgres://replica/demo"
+lag_limit = 0.5
+
+# Each [[users]] block is one account
+[[users]]
+name = "alice"
+role = "admin"
+active = true
+quota = 100
+
+[[users]]
+name = "bob"   # the builder
+role = "editor"
+active = false
+quota = 20
+
+[[users]]
+name = "carol"
+role = "viewer"
+active = true
+quota = 5

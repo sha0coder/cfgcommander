@@ -1,0 +1,21 @@
+# Tareas de copia de seguridad (YAML)
+enabled: true
+schedule: "0 3 * * *"
+retention_days: 30
+compression: zstd   # gzip, zstd, none
+notify:
+  email: admin@example.com
+  on_success: false
+  on_failure: true
+exclude:
+  - "*.tmp"
+  - node_modules
+  - .cache
+targets:
+  - name: documentos
+    path: /home/user/Documentos
+    incremental: true
+  - name: fotos
+    path: /home/user/Fotos
+    incremental: false
+    max_size_gb: 200

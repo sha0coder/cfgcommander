@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "workers": { "type": "integer", "minimum": 1, "maximum": 64 },
+    "server": {
+      "type": "object",
+      "properties": {
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "timeout": { "type": "number", "minimum": 0, "maximum": 600 },
+        "tls": {
+          "type": "object",
+          "properties": {
+            "min_version": { "enum": ["1.0", "1.1", "1.2", "1.3"] }
+          }
+        }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "properties": {
+        "level": { "enum": ["debug", "info", "warning", "error"], "description": "Nivel mínimo de log" },
+        "keep_days": { "type": "integer", "minimum": 0, "maximum": 365 }
+      }
+    },
+    "cache": {
+      "type": "object",
+      "properties": {
+        "backend": { "enum": ["memory", "redis", "memcached", "file", "none"] },
+        "ttl": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rate_limit": { "type": "integer", "minimum": 1, "maximum": 10000 },
+          "methods": { "type": "array", "items": { "enum": ["GET", "POST", "PUT", "DELETE"] } }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "theme": "dark",
+  "fontSize": 14,
+  "lineHeight": 1.4,
+  "wordWrap": true,
+  "rulers": [80, 120],
+  "files": {
+    "autoSave": true,
+    "autoSaveDelay": 1000,
+    "exclude": ["**/.git", "**/node_modules"],
+    "encoding": "utf8"
+  },
+  "terminal": {
+    "shell": "/bin/zsh",
+    "scrollback": 5000,
+    "cursor": { "style": "block", "blink": false }
+  },
+  "plugins": [
+    { "name": "linter", "enabled": true, "priority": 1 },
+    { "name": "formatter", "enabled": true, "priority": 2 },
+    { "name": "spellcheck", "enabled": false, "priority": 3 }
+  ]
+}

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build output
+build/
+dist/
+release/
+*.spec
+
+# Tests and tools
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Textual debug output (TEXTUAL_DEBUG=1)
+keys.log
+textual.log
+
+# Local
+resume.sh
+.claude/
+.DS_Store
+.idea/
+.vscode/

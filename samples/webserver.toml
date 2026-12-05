@@ -1,0 +1,45 @@
+# Servidor web de ejemplo (TOML)
+name = "intranet"
+debug = false
+workers = 4
+
+[server]
+host = "0.0.0.0"
+port = 8080
+timeout = 30.5          # segundos
+allowed_hosts = ["localhost", "intranet.local"]
+
+[server.tls]
+enabled = true
+cert = "/etc/ssl/intranet.crt"
+key = "/etc/ssl/intranet.key"
+min_version = "1.2"
+
+[logging]
+level = "info"          # debug, info, warning, error
+file = "/var/log/intranet.log"
+rotate = true
+keep_days = 14
+
+[cache]
+backend = "redis"
+ttl = 300
+size_mb = 256
+
+# Rutas: array de tablas -> lista -> detalle
+[[routes]]
+path = "/"
+handler = "home"
+auth = false
+
+[[routes]]
+path = "/admin"
+handler = "admin"
+auth = true
+methods = ["GET", "POST"]
+
+[[routes]]
+path = "/api/v1"
+handler = "api"
+auth = true
+rate_limit = 120

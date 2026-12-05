@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cfgcommander"
+version = "0.1.0"
+description = "Retro DOS file-commander style TUI that builds itself at runtime from a TOML/JSON/YAML/INI config file"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "sha0coder" }]
+keywords = ["tui", "textual", "config", "toml", "yaml", "json", "ini"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "textual>=8.0",
+    "tomlkit>=0.13",
+    "ruamel.yaml>=0.18",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.urls]
+Homepage = "https://github.com/sha0coder/cfgcommander"
+Repository = "https://github.com/sha0coder/cfgcommander"
+Issues = "https://github.com/sha0coder/cfgcommander/issues"
+
+[project.scripts]
+cfgcommander = "cfgcommander.cli:main"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/samples", "/scripts", "/README.md", "/LICENSE", "/NOTICE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cfgcommander"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

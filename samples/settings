@@ -1,0 +1,11 @@
+# Sin extensión: el formato se detecta por contenido (TOML)
+title = "Detección automática"
+retries = 3
+
+[paths]
+data = "/var/lib/app"
+tmp = "/tmp/app"
+
+[features]
+beta = false
+telemetry = false

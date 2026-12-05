@@ -1,0 +1,36 @@
+# Demo configuration for cfgcommander
+title: "Demo server"   # shown in the banner
+debug: false
+
+server:
+  host: 127.0.0.1   # bind address
+  port: 8080        # 1-65535
+  workers: 4
+  timeout: 2.5
+  log_level: info
+  mode: 'production'
+  tags:
+    - web    # public
+    - edge
+    - blue
+  tls:
+    enabled: true
+    cert: /etc/ssl/cert.pem
+    # minimum protocol version
+    min_version: "1.2"
+
+database:
+  url: postgres://localhost/demo
+  pool_size: 10
+  echo: false
+
+# One entry per account
+users:
+  - name: alice
+    role: admin
+    active: true
+    quota: 100
+  - name: bob   # the builder
+    role: editor
+    active: false
+    quota: 20

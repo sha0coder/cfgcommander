@@ -1,0 +1,27 @@
+{
+    "title": "Demo server",
+    "debug": false,
+    "server": {
+        "host": "127.0.0.1",
+        "port": 8080,
+        "workers": 4,
+        "timeout": 2.5,
+        "log_level": "info",
+        "mode": "production",
+        "tags": ["web", "edge", "blue"],
+        "tls": {
+            "enabled": true,
+            "cert": "/etc/ssl/cert.pem",
+            "min_version": "1.2"
+        }
+    },
+    "database": {
+        "url": "postgres://localhost/demo",
+        "pool_size": 10,
+        "echo": false
+    },
+    "users": [
+        {"name": "alice", "role": "admin", "active": true, "quota": 100},
+        {"name": "bob", "role": "editor", "active": false, "quota": 20}
+    ]
+}

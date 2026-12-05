@@ -1,0 +1,603 @@
+/* cfgcommander - Norton Commander look.
+ *
+ * All colours and box styles live here; the Python code only assigns classes.
+ * Palette (classic 16-colour DOS):
+ *   blue #0000AA   cyan #00AAAA   light cyan #55FFFF   grey #AAAAAA
+ *   white #FFFFFF  yellow #FFFF55 red #AA0000          black #000000
+ */
+
+/* ------------------------------------------------------------------ base */
+
+Screen {
+    background: #0000AA;
+    color: #55FFFF;
+    scrollbar-background: #0000AA;
+    scrollbar-color: #00AAAA;
+}
+
+* {
+    scrollbar-background: #0000AA;
+    scrollbar-background-hover: #0000AA;
+    scrollbar-background-active: #0000AA;
+    scrollbar-color: #00AAAA;
+    scrollbar-color-hover: #55FFFF;
+    scrollbar-color-active: #55FFFF;
+    scrollbar-size-vertical: 1;
+}
+
+/* Textual lightens focused widgets; DOS did not. */
+*:focus,
+DataTable:focus > .datatable--header {
+    background-tint: transparent;
+}
+
+#titlebar {
+    dock: top;
+    height: 1;
+    background: #00AAAA;
+    color: #000000;
+    text-style: bold;
+    text-wrap: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* --------------------------------------------- menu bar (top-level tables) */
+
+#menu {
+    height: 1fr;
+}
+
+#menu > ContentTabs,
+Tabs {
+    height: 1;
+    background: #00AAAA;
+}
+
+Tabs Underline {
+    display: none;
+}
+
+Tab {
+    padding: 0 2;
+    color: #000000;
+    background: #00AAAA;
+}
+
+Tab:hover {
+    color: #FFFFFF;
+}
+
+Tab.-active {
+    color: #FFFF55;
+    background: #0000AA;
+    text-style: bold;
+}
+
+Tabs:focus Tab.-active,
+Tabs:focus .-active {
+    color: #FFFFFF;
+    background: #000000;
+    text-style: bold;
+}
+
+ContentSwitcher {
+    height: 1fr;
+    background: #0000AA;
+}
+
+/* each top-level section is a double-bordered panel */
+TabPane {
+    height: 1fr;
+    padding: 0 1;
+    border: double #55FFFF;
+    border-title-color: #FFFF55;
+    border-title-style: bold;
+    border-title-align: center;
+    background: #0000AA;
+}
+
+/* ------------------------------------------------------------ table forms */
+
+.table-pane {
+    height: 1fr;
+    background: #0000AA;
+    padding: 1 1 0 1;
+}
+
+.field-row {
+    height: 1;
+    width: 100%;
+    background: #0000AA;
+}
+
+.field-row.-multiline {
+    height: 6;
+}
+
+.field-label {
+    width: 24;
+    height: 1;
+    padding: 0 1 0 0;
+    color: #FFFFFF;
+    text-overflow: ellipsis;
+    text-wrap: nowrap;
+}
+
+.field-hint {
+    width: 1fr;
+    height: 1;
+    padding: 0 0 0 2;
+    color: #00AAAA;
+    text-overflow: ellipsis;
+    text-wrap: nowrap;
+}
+
+.field-hint.-error,
+.dialog-hint.-error {
+    color: #FFFF55;
+    background: #AA0000;
+    text-style: bold;
+}
+
+.empty-note {
+    color: #00AAAA;
+    padding: 1 2;
+}
+
+/* string / number fields */
+Input {
+    width: 34;
+    height: 1;
+    border: none;
+    padding: 0 1;
+    background: #000080;
+    color: #FFFFFF;
+}
+
+Input:focus {
+    background: #00AAAA;
+    color: #000000;
+    border: none;
+}
+
+Input > .input--cursor {
+    background: #000000;
+    color: #FFFFFF;
+}
+
+Input > .input--selection {
+    background: #FFFF55;
+    color: #000000;
+}
+
+Input > .input--placeholder {
+    color: #5555AA;
+}
+
+Input:focus > .input--placeholder {
+    color: #005555;
+}
+
+Input.-invalid,
+Input.-invalid:focus {
+    background: #AA0000;
+    color: #FFFFFF;
+    border: none;
+}
+
+TextArea {
+    width: 34;
+    height: 6;
+    border: none;
+    padding: 0 1;
+    background: #000080;
+    color: #FFFFFF;
+}
+
+TextArea:focus {
+    border: none;
+    background: #003366;
+}
+
+/* booleans */
+Checkbox {
+    min-width: 3;
+}
+
+Checkbox,
+RadioButton {
+    height: 1;
+    width: auto;
+    border: none;
+    padding: 0;
+    background: #0000AA;
+    color: #FFFFFF;
+}
+
+Checkbox:focus,
+RadioButton:focus {
+    border: none;
+    background: #0000AA;
+    background-tint: transparent;
+}
+
+Checkbox > .toggle--button,
+RadioButton > .toggle--button {
+    background: #0000AA;
+    color: #FFFFFF;
+}
+
+Checkbox.-on > .toggle--button,
+RadioButton.-on > .toggle--button {
+    background: #0000AA;
+    color: #FFFF55;
+    text-style: bold;
+}
+
+Checkbox:focus > .toggle--button,
+Checkbox.-on:focus > .toggle--button {
+    background: #00AAAA;
+    color: #000000;
+    text-style: bold;
+}
+
+Checkbox > .toggle--label,
+RadioButton > .toggle--label {
+    color: #FFFFFF;
+    background: #0000AA;
+}
+
+Checkbox:focus > .toggle--label {
+    background: #0000AA;
+    color: #FFFFFF;
+}
+
+/* schema enums: radio buttons (few options) */
+RadioSet {
+    layout: horizontal;
+    width: auto;
+    height: 1;
+    border: none;
+    padding: 0;
+    background: #0000AA;
+}
+
+RadioSet:focus {
+    border: none;
+    background: #0000AA;
+    background-tint: transparent;
+}
+
+RadioSet > RadioButton {
+    margin: 0 2 0 0;
+}
+
+RadioSet:focus > RadioButton.-selected > .toggle--label,
+RadioSet:focus > RadioButton.-selected > .toggle--button {
+    background: #00AAAA;
+    color: #000000;
+}
+
+/* schema enums: drop-down (many options) */
+Select {
+    width: 34;
+    height: 1;
+}
+
+Select > SelectCurrent {
+    height: 1;
+    border: none;
+    padding: 0 1;
+    background: #000080;
+    color: #FFFFFF;
+}
+
+Select > SelectCurrent Static#label,
+Select > SelectCurrent.-has-value Static#label {
+    color: #FFFFFF;
+}
+
+Select > SelectCurrent .arrow {
+    color: #FFFF55;
+}
+
+Select:focus > SelectCurrent {
+    border: none;
+    background: #00AAAA;
+    background-tint: transparent;
+}
+
+Select:focus > SelectCurrent Static#label,
+Select:focus > SelectCurrent.-has-value Static#label {
+    color: #000000;
+}
+
+Select:focus > SelectCurrent .arrow {
+    color: #000000;
+}
+
+Select > SelectOverlay {
+    border: double #000000;
+    background: #00AAAA;
+    color: #000000;
+    max-height: 12;
+}
+
+Select > SelectOverlay:focus {
+    border: double #000000;
+    background: #00AAAA;
+    background-tint: transparent;
+}
+
+Select > SelectOverlay > .option-list--option-highlighted,
+Select > SelectOverlay:focus > .option-list--option-highlighted {
+    background: #000000;
+    color: #FFFFFF;
+    text-style: bold;
+}
+
+Select > SelectOverlay > .option-list--option-hover {
+    background: #008888;
+}
+
+/* links to nested tables / arrays */
+NavItem {
+    width: 34;
+    height: 1;
+    padding: 0 1;
+    color: #FFFF55;
+    background: #0000AA;
+    text-overflow: ellipsis;
+    text-wrap: nowrap;
+}
+
+NavItem:hover {
+    color: #FFFFFF;
+}
+
+NavItem:focus {
+    background: #00AAAA;
+    color: #000000;
+    text-style: bold;
+}
+
+/* ------------------------------------------------- arrays / list -> detail */
+
+.array-pane {
+    height: 1fr;
+    background: #0000AA;
+}
+
+DataTable {
+    height: 1fr;
+    background: #0000AA;
+    color: #55FFFF;
+}
+
+DataTable > .datatable--header {
+    background: #0000AA;
+    color: #FFFF55;
+    text-style: bold;
+}
+
+DataTable > .datatable--header-hover {
+    background: #0000AA;
+    color: #FFFFFF;
+}
+
+DataTable > .datatable--odd-row,
+DataTable > .datatable--even-row {
+    background: #0000AA;
+}
+
+DataTable > .datatable--hover {
+    background: #0000AA;
+}
+
+DataTable > .datatable--cursor {
+    background: #005555;
+    color: #FFFFFF;
+}
+
+DataTable:focus > .datatable--cursor {
+    background: #00AAAA;
+    color: #000000;
+    text-style: bold;
+}
+
+.array-status {
+    dock: bottom;
+    height: 1;
+    color: #00AAAA;
+    background: #0000AA;
+}
+
+/* ----------------------------------------------- windows (nested tables) */
+
+ModalScreen {
+    align: center middle;
+    background: #000000 0%;
+    layers: shadow window;
+}
+
+.shadow {
+    layer: shadow;
+    background: #000000;
+    offset: 2 1;
+}
+
+.window {
+    layer: window;
+    border: double #FFFFFF;
+    border-title-color: #FFFF55;
+    border-title-style: bold;
+    border-title-align: center;
+    border-subtitle-color: #55FFFF;
+    border-subtitle-align: right;
+    background: #0000AA;
+    padding: 0 1;
+}
+
+.window.depth-0, .window-shadow.depth-0 { width: 86%; height: 82%; }
+.window.depth-1, .window-shadow.depth-1 { width: 78%; height: 72%; }
+.window.depth-2, .window-shadow.depth-2 { width: 70%; height: 62%; }
+.window.depth-3, .window-shadow.depth-3 { width: 62%; height: 52%; }
+
+/* ---------------------------------------------------------------- dialogs */
+
+.dialog,
+.dialog-shadow {
+    width: 60;
+    height: 8;
+}
+
+.dialog.-tall,
+.dialog-shadow.-tall {
+    height: 14;
+}
+
+.dialog {
+    layer: window;
+    border: double #000000;
+    border-title-color: #000000;
+    border-title-style: bold;
+    border-title-align: center;
+    background: #AAAAAA;
+    color: #000000;
+    padding: 1 2 0 2;
+}
+
+.dialog.-danger {
+    border: double #FFFFFF;
+    border-title-color: #FFFF55;
+    background: #AA0000;
+    color: #FFFFFF;
+}
+
+.dialog-message {
+    height: 3;
+    width: 100%;
+    content-align: center middle;
+    text-align: center;
+}
+
+.dialog-hint {
+    height: 1;
+    width: 100%;
+    color: #000080;
+    text-overflow: ellipsis;
+    text-wrap: nowrap;
+}
+
+.dialog Input,
+.dialog Select,
+.dialog TextArea {
+    width: 100%;
+}
+
+.dialog TextArea {
+    height: 7;
+}
+
+.dialog Checkbox,
+.dialog RadioSet,
+.dialog RadioButton,
+.dialog Checkbox > .toggle--label,
+.dialog RadioButton > .toggle--label,
+.dialog Checkbox > .toggle--button,
+.dialog RadioButton > .toggle--button {
+    background: #AAAAAA;
+    color: #000000;
+}
+
+.dialog-buttons {
+    dock: bottom;
+    height: 1;
+    width: 100%;
+    align: center middle;
+    margin: 0 0 1 0;
+}
+
+Button {
+    width: auto;
+    min-width: 8;
+    height: 1;
+    border: none;
+    margin: 0 1;
+    padding: 0;
+    background: #AAAAAA;
+    color: #000000;
+    text-style: none;
+}
+
+Button:hover {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+Button:focus {
+    background: #00AAAA;
+    color: #000000;
+    text-style: bold;
+    background-tint: transparent;
+}
+
+.dialog.-danger Button {
+    background: #AA0000;
+    color: #FFFFFF;
+}
+
+.dialog.-danger Button:focus {
+    background: #AAAAAA;
+    color: #000000;
+}
+
+/* --------------------------------------------------------- F-key footer */
+
+Footer {
+    background: #00AAAA;
+    color: #000000;
+}
+
+FooterKey {
+    background: #00AAAA;
+    color: #000000;
+}
+
+FooterKey > .footer-key--key {
+    background: #000000;
+    color: #AAAAAA;
+    text-style: bold;
+    padding: 0 1;
+}
+
+FooterKey > .footer-key--description {
+    background: #00AAAA;
+    color: #000000;
+    padding: 0 1 0 0;
+}
+
+FooterKey:hover {
+    background: #55FFFF;
+    color: #000000;
+}
+
+FooterKey:hover > .footer-key--description {
+    background: #55FFFF;
+}
+
+/* ------------------------------------------------------------ notifications */
+
+Toast {
+    background: #AAAAAA;
+    color: #000000;
+    border-left: outer #000000;
+}
+
+Toast.-information { border-left: outer #00AAAA; }
+Toast.-warning { border-left: outer #FFFF55; }
+Toast.-error { background: #AA0000; color: #FFFFFF; border-left: outer #FFFF55; }
+
+Toast .toast--title {
+    text-style: bold;
+}

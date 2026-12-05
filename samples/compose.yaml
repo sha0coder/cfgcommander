@@ -1,0 +1,30 @@
+# Despliegue estilo docker-compose (YAML)
+name: tienda
+
+services:
+  web:
+    image: nginx:1.27
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      TZ: Europe/Madrid
+      WORKERS: 4
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tienda
+      POSTGRES_USER: app      # usuario de la aplicación
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+    driver: local
+
+limits:
+  cpus: 1.5
+  memory_mb: 512
+  readonly: false
