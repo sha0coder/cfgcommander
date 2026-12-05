@@ -1,5 +1,10 @@
 # cfgcommander
 
+```sh
+pipx install cfgcommander
+cfgcommander config.toml
+```
+
 A Norton Commander style TUI that edits a config file. The interface is not
 written per file: it is generated at runtime from the parsed tree, for **TOML,
 JSON, YAML and INI**, and saves back in the original format keeping comments
@@ -21,9 +26,12 @@ and key order.
 
 ## Install
 
+`pipx install cfgcommander` (above) puts the `cfgcommander` command on your
+`PATH` in its own isolated environment. Alternatives:
+
 ```sh
-pipx install cfgcommander   # or: uv tool install cfgcommander
-cfgcommander config.toml
+uv tool install cfgcommander
+pip install --user cfgcommander   # the command may land outside your PATH
 ```
 
 From a checkout: `pipx install .` and try
